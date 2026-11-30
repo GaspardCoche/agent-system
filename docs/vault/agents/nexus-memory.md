@@ -4,7 +4,7 @@ id: agents-nexus-memory
 type: agent
 tags: [nexus, google-ads, memory, patterns]
 agents: [nexus]
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 # Nexus — Mémoire & Patterns
@@ -57,6 +57,7 @@ Voir [[tech/mcp-servers]] pour la configuration MCP complete.
 
 | Date | Type | Score | Résumé | Run ID |
 |------|------|-------|--------|--------|
+| 2026-11-30 | weekly_audit (dry_run) | 0/100 (estimé) | Template — credentials_ok=false (27e run consécutif) — BLOCAGE ~251 jours | #46507608290 |
 | 2026-11-09 | weekly_audit (dry_run) | 0/100 (estimé) | Template — credentials_ok=false (24e run) — BLOCAGE ~230 jours — Score dégradé 2→0 | #42668979672 |
 | 2026-11-02 | weekly_audit (dry_run) | 2/100 (estimé) | Template — credentials_ok=false (23e run) — BLOCAGE ~223 jours — Score dégradé 5→2 | #41491718060 |
 | 2026-10-26 | weekly_audit (dry_run) | 5/100 (estimé) | Template — credentials_ok=false (22e run) — BLOCAGE ~216 jours — Score dégradé 8→5 | #40341298393 |
