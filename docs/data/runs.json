@@ -1,19 +1,5 @@
 [
   {
-    "run_id": "38245480577",
-    "workflow": "email-agent",
-    "title": "Daily Digest 2026-10-12",
-    "status": "success",
-    "event": "schedule",
-    "repo": "GaspardCoche/agent-system",
-    "task_id": "",
-    "summary": "61 emails traités",
-    "next_actions": [],
-    "timestamp": "2026-10-12T11:58:26.775544+00:00",
-    "agents": [],
-    "report_file": "reports/2026-10-12-email-agent-daily-digest-2026-10-12.md"
-  },
-  {
     "run_id": "38281775222",
     "workflow": "nexus",
     "title": "Nexus weekly_audit 2026-10-12",
@@ -1821,5 +1807,32 @@
     "timestamp": "2026-12-04T05:14:38.583301+00:00",
     "agents": [],
     "report_file": "reports/2026-12-04-email-agent-daily-digest-2026-12-04.md"
+  },
+  {
+    "run_id": "47378146452",
+    "workflow": "orchestrator",
+    "title": "Scheduled run",
+    "status": "success",
+    "event": "schedule",
+    "repo": "GaspardCoche/agent-system",
+    "task_id": "47378146452",
+    "summary": "Dry-run maintenance check, no code changes. skills/registry.json: 4 skills, all validated, matching files in skills/validated/. Lessons_learned 2026-1 · Task routing error: scheduled maintenance task (vault health check, prompt/skill hygiene) is assi",
+    "next_actions": [],
+    "timestamp": "2026-12-04T16:42:03.251740+00:00",
+    "agents": [
+      {
+        "name": "forge",
+        "status": "complete"
+      },
+      {
+        "name": "lumen",
+        "status": "needs_retry"
+      },
+      {
+        "name": "researcher",
+        "status": "failed"
+      }
+    ],
+    "report_file": "reports/2026-12-04-orchestrator-scheduled-run.md"
   }
 ]
