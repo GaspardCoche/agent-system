@@ -19,7 +19,7 @@ updated: 2026-06-21
 ## État du système
 
 ```
-Dernière analyse    : 2026-06-21 (weekly — pipeline_status: broken 11e semaine, 3 fixes appliqués)
+Dernière analyse    : 2026-12-06 (weekly — pipeline broken 13e semaine; fixes du 22/11 jamais mergés; push workflows refusé: token sans `workflows` permission → patch dans memory/patches/)
 Skills validés      : 4 (firecrawl_scrape, github_create_issue, gemini_analyze, slack_notify)
 Skills candidats    : 1 (gh_run_artifacts — non encore scripté)
 Prompts améliorés   : 0

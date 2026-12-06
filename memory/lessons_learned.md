@@ -441,3 +441,16 @@ Egalement : simplifie la notification Slack, ajoute un concurrency group.
 - `sage.yml` : `--max-turns 25`.
 
 **Règle :** Ne jamais écrire "corrigé" sans `grep` du fichier sur la branche mergée. Vérifier la semaine prochaine que `retrospectives_collected > 0`.
+
+---
+
+## 2026-12-06 — Pipeline rétrospectives cassée (13e semaine) : les fixes du 22/11 n'avaient PAS été mergés
+
+**Problème :** diagnostic = 40 runs, 9 artifacts, 0 rétrospectives. `grep` sur main : `retrospective` absent de `_reusable-claude.yml`, `agent-result-iris` absent d'email-agent.yml, sage.yml `--max-turns 15`. Les fixes de la semaine précédente (branche non mergée) sont perdus.
+
+**Fix (re-appliqué, PR ouverte — vérifié par grep sur la branche) :**
+- `_reusable-claude.yml` : prompt exige `retrospective` + step `Ensure retrospective field` (`if: always()`), retention 7 → 14 jours.
+- `email-agent.yml` : steps Write/Upload `agent-result-iris-{run_id}`.
+- `sage.yml` : `--max-turns 25`.
+
+**Règle :** Les fixes de Sage doivent être poussés via PR *et mergés* ; sinon ils sont perdus au run suivant. Vérifier `grep` sur `main` AVANT de déclarer quoi que ce soit résolu. Prochaine vérification : `retrospectives_collected > 0` après merge.

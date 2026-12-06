@@ -1,0 +1,93 @@
+diff --git a/.github/workflows/_reusable-claude.yml b/.github/workflows/_reusable-claude.yml
+index d164436..0d58bdd 100644
+--- a/.github/workflows/_reusable-claude.yml
++++ b/.github/workflows/_reusable-claude.yml
+@@ -116,6 +116,8 @@ jobs:
+             2. Read your task: cat /tmp/agent_task.json
+             3. Execute the task following your system prompt instructions.
+             4. Write your results to /tmp/agent_result.json
++               The JSON MUST include a "retrospective" object:
++               {"what_worked","what_failed","mcp_patterns":["tool:context:count"],"improvement_suggestion"}
+           claude_args: ${{ env.CLAUDE_ARGS }}
+           settings: |
+             {
+@@ -126,6 +128,23 @@ jobs:
+               }
+             }
+ 
++      - name: Ensure retrospective field
++        if: always()
++        run: |
++          python3 - <<'PY'
++          import json, os
++          p = '/tmp/agent_result.json'
++          try:
++              d = json.load(open(p))
++          except Exception:
++              d = {'status': 'failed', 'summary': 'No valid result file written'}
++          if not isinstance(d, dict):
++              d = {'status': 'failed', 'summary': 'Result not an object'}
++          d.setdefault('agent', os.environ.get('AGENT_ROLE_NAME', ''))
++          d.setdefault('retrospective', {'what_worked': '', 'what_failed': 'retrospective not provided by agent', 'mcp_patterns': [], 'improvement_suggestion': ''})
++          json.dump(d, open(p, 'w'))
++          PY
++
+       - name: Read agent result
+         id: read_result
+         run: |
+@@ -147,4 +166,4 @@ jobs:
+         with:
+           name: agent-result-${{ inputs.agent_role }}-${{ github.run_id }}
+           path: /tmp/agent_result.json
+-          retention-days: 7
++          retention-days: 14
+diff --git a/.github/workflows/email-agent.yml b/.github/workflows/email-agent.yml
+index f9bfc0b..f1c8650 100644
+--- a/.github/workflows/email-agent.yml
++++ b/.github/workflows/email-agent.yml
+@@ -233,6 +233,32 @@ jobs:
+           path: /tmp/email_triage.json
+           retention-days: 7
+ 
++      - name: Write Iris result artifact
++        if: always()
++        run: |
++          python3 - <<'PY'
++          import json, os
++          n = 0
++          try:
++              d = json.load(open('/tmp/email_triage.json'))
++              n = len(d) if isinstance(d, (list, dict)) else 0
++          except Exception:
++              pass
++          ok = os.path.exists('/tmp/email_triage.json')
++          json.dump({'agent': 'iris', 'task_id': os.environ.get('GITHUB_RUN_ID', ''), 'status': 'complete' if ok else 'failed',
++                     'summary': f'email triage, {n} top-level items', 'artifacts': ['/tmp/email_triage.json'], 'next_agent': None,
++                     'retrospective': {'what_worked': 'triage file produced' if ok else '', 'what_failed': '' if ok else 'no triage file',
++                                       'mcp_patterns': [], 'improvement_suggestion': ''}}, open('/tmp/agent_result_iris.json', 'w'))
++          PY
++
++      - name: Upload Iris result artifact
++        if: always()
++        uses: actions/upload-artifact@v4
++        with:
++          name: agent-result-iris-${{ github.run_id }}
++          path: /tmp/agent_result_iris.json
++          retention-days: 14
++
+   create-drafts:
+     needs: triage-emails
+     if: needs.triage-emails.result == 'success'
+diff --git a/.github/workflows/sage.yml b/.github/workflows/sage.yml
+index 21bd655..2420940 100644
+--- a/.github/workflows/sage.yml
++++ b/.github/workflows/sage.yml
+@@ -164,7 +164,7 @@ jobs:
+             4. If any skill candidate has usage_count >= 5, write and validate the skill
+             5. Create PRs for prompt improvements if needed
+             Write results to /tmp/agent_result.json
+-          claude_args: --max-turns 15 --allowedTools "Bash,Read,Write,Edit,mcp__github__add_issue_comment,mcp__github__create_pull_request,mcp__memory__add_observations,mcp__memory__search_nodes" --mcp-config /tmp/mcp-config.json
++          claude_args: --max-turns 25 --allowedTools "Bash,Read,Write,Edit,mcp__github__add_issue_comment,mcp__github__create_pull_request,mcp__memory__add_observations,mcp__memory__search_nodes" --mcp-config /tmp/mcp-config.json
+           settings: |
+             {"env": {"GEMINI_API_KEY": "${{ secrets.GEMINI_API_KEY }}", "GITHUB_REPOSITORY": "${{ github.repository }}"}}
+ 
