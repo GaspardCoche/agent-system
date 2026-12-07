@@ -57,6 +57,7 @@ Voir [[tech/mcp-servers]] pour la configuration MCP complete.
 
 | Date | Type | Score | Résumé | Run ID |
 |------|------|-------|--------|--------|
+| 2026-12-07 | weekly_audit (dry_run) | 0/100 (estimé) | Template — credentials_ok=false (28e run consécutif) — BLOCAGE ~258 jours | #47918891930 |
 | 2026-11-30 | weekly_audit (dry_run) | 0/100 (estimé) | Template — credentials_ok=false (27e run consécutif) — BLOCAGE ~251 jours | #46507608290 |
 | 2026-11-09 | weekly_audit (dry_run) | 0/100 (estimé) | Template — credentials_ok=false (24e run) — BLOCAGE ~230 jours — Score dégradé 2→0 | #42668979672 |
 | 2026-11-02 | weekly_audit (dry_run) | 2/100 (estimé) | Template — credentials_ok=false (23e run) — BLOCAGE ~223 jours — Score dégradé 5→2 | #41491718060 |
