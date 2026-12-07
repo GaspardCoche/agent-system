@@ -1,32 +1,5 @@
 [
   {
-    "run_id": "38423013687",
-    "workflow": "orchestrator",
-    "title": "Scheduled run",
-    "status": "success",
-    "event": "schedule",
-    "repo": "GaspardCoche/agent-system",
-    "task_id": "38423013687",
-    "summary": "Scheduled dry-run maintenance task (cron/workflow health, vault/prompt hygiene). Prior Lumen report: system healthy, 90% workflow success, 4 validated · Maintenance health check completed (dry-run). System healthy: 90% workflow success rate, 418 vaul",
-    "next_actions": [],
-    "timestamp": "2026-10-13T15:38:56.052957+00:00",
-    "agents": [
-      {
-        "name": "forge",
-        "status": "complete"
-      },
-      {
-        "name": "lumen",
-        "status": "complete"
-      },
-      {
-        "name": "researcher",
-        "status": "task_routing_error"
-      }
-    ],
-    "report_file": "reports/2026-10-13-orchestrator-scheduled-run.md"
-  },
-  {
     "run_id": "38542497562",
     "workflow": "email-agent",
     "title": "Daily Digest 2026-10-14",
@@ -1812,5 +1785,28 @@
     "timestamp": "2026-12-07T15:11:57.694402+00:00",
     "agents": [],
     "report_file": "reports/2026-12-07-email-agent-daily-digest-2026-12-07.md"
+  },
+  {
+    "run_id": "47918891930",
+    "workflow": "nexus",
+    "title": "Nexus weekly_audit 2026-12-07",
+    "status": "success",
+    "event": "schedule",
+    "repo": "GaspardCoche/agent-system",
+    "task_id": "",
+    "summary": "TEMPLATE MODE — credentials_ok=false. Aucun appel API effectué. Secrets manquants: GOOGLE_ADS_DEVELOPER_TOKEN, GOOGLE_ADS_CLIENT_ID, GOOGLE_ADS_CLIENT",
+    "next_actions": [
+      "Configurer les 4 secrets GitHub",
+      "Ajouter needs: [check-credentials] dans nexus.yml",
+      "Relancer l'audit"
+    ],
+    "timestamp": "2026-12-07T21:06:46.728902+00:00",
+    "agents": [
+      {
+        "name": "nexus",
+        "status": "complete"
+      }
+    ],
+    "report_file": "reports/2026-12-07-nexus-nexus-weekly-audit-2026-12-07.md"
   }
 ]
