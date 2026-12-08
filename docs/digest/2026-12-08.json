@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-08",
+  "headline": "Anthropic dégaine Fable 5.2 et Mythos 5.2, GitHub Copilot prend la tête des agents de code",
+  "one_liner": "Journée dense côté modèles et agents : Anthropic pousse Fable 5.2/Mythos 5.2 tandis que l'interopérabilité des agents commence à se standardiser.",
+  "top_story": {
+    "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news",
+    "image_url": "",
+    "summary": "Anthropic a dévoilé le 8 décembre Claude Fable 5.2 et Claude Mythos 5.2, présentés comme ses modèles les plus capables pour le travail technique exigeant — code, finance et sciences. Ils s'ajoutent à une salve récente (Opus 5.5, qui coûte 40% de moins qu'Opus 5 sur des charges typiques, et Haiku 5.5 pour le haut volume et les subagents), signe d'une cadence de sortie très soutenue chez Anthropic. Pour un praticien qui construit sur Claude Code et des agents GitHub Actions, le vrai enjeu est l'arbitrage coût/capacité : router les tâches lourdes vers les gros modèles et déléguer résumés, triage et browser use à Haiku. La baisse de prix d'Opus 5.5 et la montée en gamme de Fable/Mythos redéfinissent le rapport performance/coût des pipelines agentiques existants. À tester sur vos workflows d'enrichissement et de scoring ICP avant d'arbitrer votre budget de tokens.",
+    "why_it_matters": "Pour toi : tes agents Claude Code et tes pipelines d'enrichissement peuvent gagner en qualité ou en coût selon le modèle routé — c'est le moment de réévaluer ton assignation Opus/Haiku.",
+    "category": "Modeles",
+    "company_tags": [
+      "Anthropic",
+      "Claude"
+    ]
+  },
+  "articles": [
+    {
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "source": "GitHub Blog",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "image_url": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+      "summary": "Copilot Fusion choisit dynamiquement le modèle, le workflow et l'effort de raisonnement à chaque tour d'une tâche de code agentique, et se classe premier sur l'Artificial Analysis Coding Agent Index — à un tiers du coût. L'idée du routage adaptatif par tour, plutôt qu'un modèle fixe, devient la norme pour les agents de code. Un pattern directement réplicable dans tes propres orchestrateurs d'agents.",
+      "why_it_matters": "Pour toi : le routage par tour est exactement la logique à copier dans ton dispatcher d'agents pour couper la facture de tokens sans perdre en qualité.",
+      "category": "Code & Dev",
+      "importance": "must_read",
+      "company_tags": [
+        "GitHub",
+        "Microsoft"
+      ]
+    },
+    {
+      "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/11/STK414_AI_CVIRGINIA_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+      "summary": "OpenAI, Nvidia, Microsoft et Notion soutiennent une initiative visant à faire communiquer les agents IA entre plateformes, via des standards d'« Interoperable Context » permettant de partager compétences et contexte. C'est le signal d'une bataille de standards autour de l'interopérabilité agentique, dans le prolongement de MCP. Si ces standards s'imposent, tes agents pourront échanger contexte et outils sans intégrations sur-mesure.",
+      "why_it_matters": "Pour toi : un standard d'échange de contexte entre agents pourrait rendre tes serveurs MCP et tes agents GitHub interopérables avec l'écosystème sans colle maison.",
+      "category": "Outils & Plateformes",
+      "importance": "must_read",
+      "company_tags": [
+        "Nvidia",
+        "Microsoft",
+        "OpenAI",
+        "Notion"
+      ]
+    },
+    {
+      "title": "Anthropic tells companies to check whether simple code will do before building an AI agent",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/11/claude_novartis.png",
+      "summary": "Anthropic publie un guide pratique de mise en production des agents, tiré de son travail avec ses clients : le prototype prend quelques jours, mais l'essentiel de l'effort part dans les accès système, les revues de sécurité et les validations. La firme recommande un processus en cinq phases et conseille de vérifier qu'un simple script ne suffit pas avant de bâtir un agent. Un rappel utile pour calibrer l'effort entre automatisation scriptée et agent complet.",
+      "why_it_matters": "Pour toi : ça formalise exactement l'arbitrage skill/MCP vs agent que tu fais déjà — un cadre à aligner sur ton registre de skills validés.",
+      "category": "Outils & Plateformes",
+      "importance": "important",
+      "company_tags": [
+        "Anthropic",
+        "Claude"
+      ]
+    },
+    {
+      "title": "Cohere's Transcribe 2 tops open-weight speech recognition benchmarks",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2024/06/cohere_logo.png",
+      "summary": "Cohere a publié Transcribe 2 et Transcribe 2 Nano, deux modèles open-weight de reconnaissance vocale (ASR) sous licence Apache 2.0, en tête des benchmarks open-weight. La variante Nano ouvre la voie à de la transcription locale légère. Simon Willison a déjà bâti une web app de transcription en direct par-dessus (avec l'aide de Claude Opus 5.5).",
+      "why_it_matters": "Pour toi : un ASR open-weight Apache 2.0 permet de transcrire tes calls de vente en local, sans envoyer de données CRM à une API tierce.",
+      "category": "Open Source",
+      "importance": "important",
+      "company_tags": [
+        "Cohere"
+      ]
+    },
+    {
+      "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/7/llm/",
+      "image_url": "https://img.youtube.com/vi/Sseapp4W3yk/maxresdefault.jpg",
+      "summary": "Simon Willison fait la démo des deux gros ajouts de l'année à son outil LLM : le support du raisonnement (reasoning tokens affichés et loggés, exposés via l'API Python) et la commande `llm openai endpoint` pour lancer un prompt contre n'importe quel endpoint compatible OpenAI en une seule ligne — y compris un modèle local via llama-server, sans installation grâce à uvx. Un couteau suisse CLI idéal pour scripter des tâches multi-modèles.",
+      "why_it_matters": "Pour toi : `uvx llm openai endpoint` te permet de brancher un modèle local ou n'importe quelle API OpenAI-compatible dans tes scripts Python d'enrichissement sans dépendance lourde.",
+      "category": "Code & Dev",
+      "importance": "important",
+      "company_tags": [
+        "Datasette",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Millennium expands access to OpenAI models and expertise",
+      "source": "OpenAI Blog",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "image_url": "",
+      "summary": "Millennium étend l'accès de ses équipes à ChatGPT et Codex dans le cadre d'un accord pluriannuel, avec un appui continu des ingénieurs OpenAI. Nouveau signal de pénétration des agents de code et assistants IA dans la finance de haut niveau. La tendance des déploiements « entreprise + expertise embarquée » se confirme.",
+      "category": "Business & Levees",
+      "importance": "important",
+      "company_tags": [
+        "OpenAI",
+        "Millennium"
+      ]
+    },
+    {
+      "title": "New York Times sues SpaceX over Grok copyright infringement",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2297254919.jpg?quality=90&strip=all&crop=0%2C10.726602525648%2C100%2C78.546794948703&w=1200",
+      "summary": "Le New York Times poursuit SpaceX pour violation de copyright, affirmant que l'entreprise a utilisé illégalement ses articles pour entraîner et faire tourner Grok, présenté comme une source d'actualités. Une pièce de plus dans la bataille juridique entre éditeurs et labos IA sur les données d'entraînement. Les issues de ces procès conditionneront ce que les modèles pourront citer et reformuler.",
+      "category": "Regulation & Ethique",
+      "importance": "important",
+      "company_tags": [
+        "New York Times",
+        "SpaceX",
+        "Grok"
+      ]
+    },
+    {
+      "title": "Google and Kaggle launch AI Evaluation Intensive course",
+      "source": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Kaggle_Technical-Overlay_Benchmarks_Hero.width-1300.png",
+      "summary": "Google et Kaggle lancent un cours intensif de 5 jours dédié à l'évaluation des systèmes IA, inscriptions ouvertes pour janvier 2027. L'évaluation rigoureuse devient une compétence centrale à l'heure des agents en production. Une bonne base pour construire des evals maison plutôt que se fier aux benchmarks publics.",
+      "why_it_matters": "Pour toi : savoir évaluer tes agents (Sentinel, scoring ICP) proprement est ce qui sépare un pipeline fiable d'un générateur de slop.",
+      "category": "Code & Dev",
+      "importance": "worth_noting",
+      "company_tags": [
+        "Google",
+        "Kaggle"
+      ]
+    },
+    {
+      "title": "[AINews] Top 100 Papers of 2026 and NeurIPS 2026 field report",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+      "image_url": "https://latent.space/og/card/post/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/4863ea70f4c73ab6402176db2780fdef6e4adf1c4b8a593e0c989a465ba41d40.png",
+      "summary": "Latent Space livre ses notes de terrain depuis NeurIPS 2026 (Sydney) et le top 100 des papiers de l'année avec alphaXiv, dont quatre à lire en priorité. Un condensé efficace pour repérer les « révolutions silencieuses » de la recherche avant qu'elles n'arrivent en production. Idéal pour nourrir ton vault et anticiper les capacités à 3-6 mois.",
+      "category": "Recherche",
+      "importance": "worth_noting",
+      "company_tags": [
+        "Latent Space",
+        "alphaXiv",
+        "NeurIPS"
+      ]
+    },
+    {
+      "title": "AI systems raise more money and collect more signatures than seasoned pros",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-systems-raise-more-money-and-collect-more-signatures-than-seasoned-pros/",
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/neural_net_humans-1200x670.png",
+      "summary": "L'AI Security Institute britannique a synthétisé deux ans de recherche sur la persuasion par IA (plus de 80 000 participants) : les modèles battent les champions du monde de débat et les collecteurs de fonds professionnels, et 10 minutes de conversation IA doublent le taux de signatures d'une pétition. Un signal fort — et inquiétant — sur l'efficacité persuasive des LLM. Directement pertinent pour l'outreach et la conversion.",
+      "why_it_matters": "Pour toi : ces résultats de persuasion IA touchent directement l'efficacité de tes séquences Lemlist et de ton copy d'outreach.",
+      "category": "Recherche",
+      "importance": "worth_noting",
+      "company_tags": [
+        "AI Security Institute"
+      ]
+    },
+    {
+      "title": "AI's cryptography scare exposed a communication problem that isn't going away",
+      "source": "MIT Tech Review AI",
+      "url": "https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/",
+      "image_url": "https://wp.technologyreview.com/wp-content/uploads/2026/12/communicators3.jpg?resize=1200,600",
+      "summary": "Retour sur la frayeur cryptographique récente (faiblesses trouvées en testant des modèles non publiés, déclaration conjointe Anthropic/OpenAI) et sur le problème de communication qu'elle révèle entre labos, gouvernements et public. La question de la transition vers des standards post-quantiques devient urgente. Un rappel que la sécurité cryptographique redevient un sujet board-level.",
+      "category": "Regulation & Ethique",
+      "importance": "worth_noting",
+      "company_tags": [
+        "Anthropic",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "RSI's Human Factors",
+      "source": "Interconnects",
+      "url": "https://www.interconnects.ai/p/rsis-human-factors",
+      "image_url": "https://substackcdn.com/image/fetch/$s_!nV0-!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F886d0791-66b0-4cd0-90e9-c9ebefa24843_3182x1790.png",
+      "summary": "Nathan Lambert argumente que les émotions humaines, les organisations et les contributions individuelles restent sous-estimées par l'industrie IA, notamment dans le discours sur l'auto-amélioration récursive (RSI). Une mise en perspective utile face au storytelling « full-auto ». À garder en tête quand on conçoit des agents censés remplacer plutôt qu'augmenter.",
+      "category": "Recherche",
+      "importance": "worth_noting",
+      "company_tags": [
+        "Interconnects"
+      ]
+    }
+  ],
+  "extended": [
+    {
+      "title": "datasette-llm 0.3a0",
+      "source": "Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "summary": "Nouvelle permission `manage-llm-models` : choisir le modèle par défaut par usage et autoriser/bloquer des modèles depuis /-/llm, avec priorité au datasette.yaml. Gouvernance des modèles directement dans Datasette.",
+      "category": "Code & Dev",
+      "company_tags": [
+        "Datasette"
+      ]
+    },
+    {
+      "title": "Post-quantum SSH on the Hub",
+      "source": "HuggingFace Blog",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "summary": "Hugging Face active SSH post-quantique sur le Hub, dans la foulée des alertes cryptographiques récentes. Un pas concret vers des connexions résistantes au quantique pour les workflows ML.",
+      "category": "Code & Dev",
+      "company_tags": [
+        "HuggingFace"
+      ]
+    },
+    {
+      "title": "How Web Time Travel Helps Post-Train Models in Forecasting",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/time-travel/",
+      "summary": "Une nouvelle vague d'outils de recherche web permet aux labos de « remonter le temps » sur internet pour entraîner des agents à prévoir. Approche intéressante pour entraîner des agents de forecasting sans fuite de données futures.",
+      "category": "Recherche",
+      "company_tags": [
+        "Latent Space"
+      ]
+    },
+    {
+      "title": "Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/multiply/",
+      "summary": "Multiply Labs applique la robotique pour atteindre l'économie de la production de masse sur des thérapies cellulaires personnalisées (batch size = 1). Exemple de robotique + IA au service d'une production ultra-individualisée.",
+      "category": "Tech & Business",
+      "company_tags": [
+        "Multiply Labs"
+      ]
+    },
+    {
+      "title": "The Verge's 2026 in review",
+      "source": "The Verge AI",
+      "url": "https://www.theverge.com/tech/1051634/2026-in-review-ai-elon-musk-gta-6-foldables",
+      "summary": "The Verge lance sa rétrospective 2026 : percées IA, désastres de sécurité et bascules culturelles de l'année. Bon fil pour contextualiser la cadence folle des sorties modèles.",
+      "category": "Tech & Business",
+      "company_tags": [
+        "The Verge"
+      ]
+    }
+  ],
+  "a_tester": [
+    {
+      "nom": "LLM CLI — llm openai endpoint",
+      "description": "Brancher un modèle local (llama-server) ou toute API OpenAI-compatible en une ligne via uvx, sans installer LLM, pour scripter tes tâches d'enrichissement.",
+      "url": "https://simonwillison.net/2026/Dec/7/llm/"
+    },
+    {
+      "nom": "Cohere Transcribe 2 (web app de transcription live)",
+      "description": "Tester l'ASR open-weight Apache 2.0 de Cohere en transcription temps réel via la web app de Simon Willison — candidat idéal pour transcrire des calls en local.",
+      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+    },
+    {
+      "nom": "Google × Kaggle — AI Evaluation Intensive",
+      "description": "S'inscrire au cours intensif de 5 jours sur l'évaluation des systèmes IA pour construire des evals solides de tes agents.",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/"
+    }
+  ],
+  "trends": [
+    {
+      "title": "Cadence effrénée des sorties de modèles",
+      "description": "Anthropic (Fable 5.2, Mythos 5.2, Opus 5.5, Haiku 5.5), Gemini 4 Live et Cohere Transcribe 2 en quelques jours : le vrai travail devient le routage coût/capacité entre modèles."
+    },
+    {
+      "title": "Interopérabilité des agents",
+      "description": "Routage adaptatif (Copilot Fusion) et standards d'« Interoperable Context » (Nvidia/Microsoft/OpenAI) poussent vers des agents qui partagent contexte et compétences, dans la lignée de MCP."
+    },
+    {
+      "title": "Post-quantique et procès sur les données",
+      "description": "La frayeur cryptographique (déclaration conjointe Anthropic/OpenAI, SSH post-quantique sur le Hub) et les procès copyright (NYT vs SpaceX/Grok) remettent sécurité et droits des données au premier plan."
+    }
+  ],
+  "stats": {
+    "sources_scraped": 19,
+    "articles_extracted": 18
+  }
+}
