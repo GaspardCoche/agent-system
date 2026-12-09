@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anthropic dégaine Fable 5.2 et Mythos 5.2, et les agents envahissent tes outils — AI Briefing 2026-12-09</title>
+  <meta name="description" content="Claude Fable 5.2 et Mythos 5.2 relèvent la barre du codage agentique, pendant que Google, Canva et IBM mettent des agents autonomes au cœur du travail quotidien.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --border: #E8ECF1;
+      --border-light: #F1F5F9;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #4F46E5;
+      --accent-light: #EEF2FF;
+      --radius: 16px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+
+    /* ── Header ───────────────────────────────────── */
+    .hero {
+      background: #0F172A;
+      color: #F8FAFC;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6366F1, #8B5CF6, #EC4899, #8B5CF6, #6366F1);
+      background-size: 200% 100%;
+      animation: shimmer 6s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 56px 32px 48px;
+      text-align: center;
+    }
+    .hero-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #818CF8;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-label::before, .hero-label::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #818CF860);
+    }
+    .hero-label::after {
+      background: linear-gradient(90deg, #818CF860, transparent);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 42px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin: 16px 0 8px;
+    }
+    .hero-date {
+      color: #64748B;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.15);
+      border-radius: 20px;
+      padding: 5px 16px;
+      color: #A5B4FC;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ── Headline bar ─────────────────────────────── */
+    .headline-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .headline-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 32px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .headline-text h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .headline-text p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    /* ── Nav ───────────────────────────────────────── */
+    .nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.92);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav a {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ── Container ─────────────────────────────────── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+
+    /* ── Section ───────────────────────────────────── */
+    .section { margin: 40px 0; scroll-margin-top: 60px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--section-color, #334155);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── Grid ──────────────────────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── Cards ─────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+    .card-featured {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .card-featured:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .card-img-link { display: block; }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-featured .card-img { height: 100%; min-height: 300px; }
+    .card-placeholder {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-featured .card-placeholder { height: 100%; min-height: 300px; }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-featured .card-body { padding: 32px; justify-content: center; }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: color-mix(in srgb, var(--c) 8%, transparent);
+      color: var(--c);
+    }
+    .imp-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-body h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .card-featured .card-body h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    .card-body h3 a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .card-body h3 a:hover { color: var(--accent); }
+    .source-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .source-line img { border-radius: 3px; }
+    .summary {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .tag {
+      font-size: 10px;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .read-link {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .read-link:hover { text-decoration: underline; }
+
+    /* ── Trends ────────────────────────────────────── */
+    .trends-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+    }
+    .trend-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .trend-item:last-child { border: none; padding-bottom: 0; }
+    .trend-item:first-child { padding-top: 0; }
+    .trend-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .trend-item p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── Extended / Bonus ──────────────────────────── */
+    .bonus-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 56px 0 32px;
+    }
+    .bonus-divider::before, .bonus-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .bonus-divider span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      white-space: nowrap;
+    }
+
+    .ext-section {
+      margin-bottom: 32px;
+    }
+    .ext-cat-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--c);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid color-mix(in srgb, var(--c) 20%, transparent);
+      display: inline-block;
+    }
+    .ext-row {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .ext-row:last-child { border: none; }
+    .ext-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .ext-body { flex: 1; }
+    .ext-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+    .ext-title:hover { color: var(--accent); }
+    .ext-source {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 8px;
+    }
+    .ext-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    /* ── Footer ────────────────────────────────────── */
+    .footer {
+      background: #0F172A;
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 64px;
+    }
+    .footer p { color: #64748B; font-size: 12px; line-height: 1.8; }
+    .footer a { color: #818CF8; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      color: #E2E8F0;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-inner { padding: 40px 20px 36px; }
+      .hero h1 { font-size: 30px; }
+      .headline-inner { flex-direction: column; padding: 20px; }
+      .headline-text h2 { font-size: 20px; }
+      .container { padding: 0 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .card-featured { grid-template-columns: 1fr; }
+      .card-featured .card-img { min-height: 200px; height: 200px; }
+      .card-featured .card-placeholder { min-height: 120px; height: 120px; }
+      .card-featured .card-body { padding: 24px; }
+      .card-featured .card-body h3 { font-size: 20px; }
+      .nav-inner { padding: 0 16px; }
+      .section { margin: 28px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 24px; letter-spacing: 1px; }
+      .card-body h3 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Intelligence</div>
+    <h1>AI Briefing</h1>
+    <div class="hero-date">Mercredi 9 décembre 2026</div>
+    <div class="hero-pills">
+      <span class="hero-pill">23 articles</span>
+      <span class="hero-pill">18 sources</span>
+      <span class='hero-pill'>+8 bonus</span>
+    </div>
+  </div>
+</div>
+
+<div class="headline-bar">
+  <div class="headline-inner">
+    <div class="headline-text">
+      <h2>Anthropic dégaine Fable 5.2 et Mythos 5.2, et les agents envahissent tes outils</h2>
+      <p>Claude Fable 5.2 et Mythos 5.2 relèvent la barre du codage agentique, pendant que Google, Canva et IBM mettent des agents autonomes au cœur du travail quotidien.</p>
+    </div>
+    <a href="https://gaspardcoche.github.io/agent-system/digest/" style="font-size:13px;color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap;">&larr; Archives</a>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top-story">Top Story</a><a href="#must-read">Must Read</a><a href="#important">Important</a><a href="#worth-noting">En bref</a><a href="#trends">Tendances</a><a href="#bonus">Bonus (+8)</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <section class='section' id='top-story'><div class='section-header'><span class='section-title' style='--section-color:#EA580C;'>Top Story</span><div class='section-line'></div></div><div class='grid'><article class="card card-featured">
+      <div class="card-placeholder" style="background:linear-gradient(135deg,#7C3AED18,#7C3AED08);"><img src="https://www.google.com/s2/favicons?domain=www.anthropic.com&sz=32" width="36" height="36" style="border-radius:8px;opacity:0.7;" /></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#7C3AED;">🧠 Modeles</span>
+          
+        </div>
+        <h3><a href="https://www.anthropic.com/news">Introducing Claude Fable 5.2 and Claude Mythos 5.2</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=www.anthropic.com&sz=32" width="14" height="14" />
+          <span>Anthropic</span>
+        </div>
+        <p class="summary">Anthropic lève le voile sur Claude Fable 5.2 et Claude Mythos 5.2, présentés comme ses modèles les plus capables pour le travail technique exigeant — code, finance et sciences. Ils établissent une nouvelle référence en codage agentique, ce qui touche directement quiconque construit au quotidien avec Claude Code. La sortie prolonge une cadence soutenue (Opus 5.5 et Haiku 5.5 récemment), signe qu&#x27;Anthropic pousse à la fois le haut de gamme et le rapport coût/vitesse. Pour une équipe growth qui automatise enrichissement, scoring ICP et séquences d&#x27;outreach, un modèle plus fiable en raisonnement et en exécution d&#x27;outils réduit les reprises manuelles. À brancher en priorité sur les workflows les plus coûteux en tokens dès que l&#x27;accès API/Claude Code est disponible.</p>
+        <div class="card-tags"><span class="tag">Anthropic</span></div>
+        <a href="https://www.anthropic.com/news" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article></div></section>
+
+  <section class='section' id='must-read'><div class='section-header'><span class='section-title' style='--section-color:#DC2626;'>A ne pas rater</span><div class='section-line'></div><span class='section-count'>2 articles</span></div><div class='grid'><article class="card">
+      <a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" class="card-img-link"><img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#0284C7;">⚙️ Outils &amp; Plateformes</span>
+          <span class="imp-badge" style="color:#DC2626;background:#FEF2F2;">Must Read</span>
+        </div>
+        <h3><a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis">Google is rolling out its Gemini AI agent for work</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=www.theverge.com&sz=32" width="14" height="14" />
+          <span>The Verge AI</span>
+        </div>
+        <p class="summary">Google déploie mondialement son agent Gemini, capable d&#x27;exécuter des tâches dans Workspace et des services connectés comme Slack, et ouvre la création de &#x27;Minis&#x27;, des agents spécialisés par personne ou par équipe. C&#x27;est un pas net vers l&#x27;automatisation de processus métier directement là où vivent les données. Pour le lead-gen, imagine des Minis qui préparent des recherches de comptes, rédigent des drafts ou synchronisent des tableurs.</p>
+        <div class="card-tags"><span class="tag">Google</span></div>
+        <a href="https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" class="card-img-link"><img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#7C3AED;">🧠 Modeles</span>
+          <span class="imp-badge" style="color:#DC2626;background:#FEF2F2;">Must Read</span>
+        </div>
+        <h3><a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/">Introducing Nano Banana 3</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=deepmind.google&sz=32" width="14" height="14" />
+          <span>Google DeepMind</span>
+        </div>
+        <p class="summary">Google DeepMind lance Nano Banana 3, un modèle d&#x27;image qui décompose les visuels en jusqu&#x27;à six couches, exporte du SVG éditable, gère la transparence native et monte à la 8K. Il se diffuse dans tous les services Google mais aussi Adobe Firefly et Figma Weave, visant frontalement Photoshop (couverture Latent Space et The Decoder). Pour la production de créas d&#x27;ads et de visuels marketing, l&#x27;édition par couches change le rapport coût/itération.</p>
+        <div class="card-tags"><span class="tag">Google</span><span class="tag">DeepMind</span></div>
+        <a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article></div></section>
+
+  <section class='section' id='important'><div class='section-header'><span class='section-title' style='--section-color:#D97706;'>Important</span><div class='section-line'></div><span class='section-count'>6 articles</span></div><div class='grid'><article class="card">
+      <a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/" class="card-img-link"><img src="https://blog.github.com/media/blog/secure-your-repository-in-two-minutes-gh-secure/header.png" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#EA580C;">💻 Code &amp; Dev</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/">Secure your repository in two minutes with gh secure</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=blog.github.com&sz=32" width="14" height="14" />
+          <span>GitHub Blog</span>
+        </div>
+        <p class="summary">GitHub publie `gh secure`, une extension CLI gratuite qui active en une passe les réglages de sécurité essentiels d&#x27;un dépôt public. Deux minutes pour durcir un repo, de plus en plus utile quand l&#x27;IA génère une part croissante du code. Un réflexe à ajouter sur tes repos d&#x27;agents et de scripts.</p>
+        <div class="card-tags"><span class="tag">GitHub</span></div>
+        <a href="https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" class="card-img-link"><img src="https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/bU3HqSuURgkn_11rg9haM.png" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#0284C7;">⚙️ Outils &amp; Plateformes</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up">Agents That Wake Up: How CUGA Listens, Acts and Reports Back</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=huggingface.co&sz=32" width="14" height="14" />
+          <span>HuggingFace Blog</span>
+        </div>
+        <p class="summary">IBM Research détaille CUGA, un agent &#x27;qui se réveille&#x27; : il écoute des déclencheurs, agit, puis rend compte de façon structurée. Le patron écoute → action → reporting est directement réutilisable pour des agents événementiels. Inspirant pour tout agent déclenché par webhooks ou crons.</p>
+        <div class="card-tags"><span class="tag">IBM</span><span class="tag">HuggingFace</span></div>
+        <a href="https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://huggingface.co/blog/recall-eval" class="card-img-link"><img src="https://huggingface.co/blog/assets/recall-eval/thumbnail.jpg" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#4F46E5;">🌐 Open Source</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://huggingface.co/blog/recall-eval">Can Your Agent&#x27;s Memory Find the Answer? Introducing recall-eval</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=huggingface.co&sz=32" width="14" height="14" />
+          <span>HuggingFace Blog</span>
+        </div>
+        <p class="summary">recall-eval est un nouveau benchmark open source pour mesurer si la mémoire d&#x27;un agent retrouve réellement la bonne information. Il permet d&#x27;objectiver la qualité d&#x27;un RAG ou d&#x27;une mémoire persistante plutôt que de s&#x27;y fier à l&#x27;aveugle. À brancher sur un vault local et des pipelines d&#x27;enrichissement.</p>
+        <div class="card-tags"><span class="tag">HuggingFace</span></div>
+        <a href="https://huggingface.co/blog/recall-eval" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch" class="card-img-link"><img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Templates.png?quality=90&amp;strip=all&amp;crop=0%2C3.4613147178592%2C100%2C93.077370564282&amp;w=1200" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#0284C7;">⚙️ Outils &amp; Plateformes</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch">Canva&#x27;s new AI agent can design across its entire platform</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=www.theverge.com&sz=32" width="14" height="14" />
+          <span>The Verge AI</span>
+        </div>
+        <p class="summary">Canva lance Cora, un agent qui comprend en profondeur ses formats et outils pour générer présentations, docs, sites, posts sociaux et vidéos à travers toute la suite. L&#x27;IA passe du &#x27;génère une image&#x27; au &#x27;produis une campagne multi-format&#x27;. Pertinent pour accélérer la production d&#x27;assets sans designer dédié.</p>
+        <div class="card-tags"><span class="tag">Canva</span></div>
+        <a href="https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" class="card-img-link"><img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_D.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#DC2626;">⚖️ Regulation &amp; Ethique</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research">Anthropic blocks Claude from cybersecurity research that could crack encryption</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=www.theverge.com&sz=32" width="14" height="14" />
+          <span>The Verge AI</span>
+        </div>
+        <p class="summary">Anthropic interdit désormais d&#x27;utiliser Claude pour développer de nouvelles méthodes de cassage de la cryptographie, après que ses modèles ont trouvé des faiblesses dans du chiffrement très répandu. L&#x27;annonce accompagne une déclaration conjointe avec OpenAI et relance l&#x27;urgence du post-quantique (The Decoder évoque en parallèle des percées en théorie des nombres). Signal que les Usage Policies se durcissent et peuvent toucher certains cas d&#x27;usage recherche.</p>
+        <div class="card-tags"><span class="tag">Anthropic</span><span class="tag">OpenAI</span></div>
+        <a href="https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <div class="card-placeholder" style="background:linear-gradient(135deg,#EA580C18,#EA580C08);"><img src="https://www.google.com/s2/favicons?domain=simonwillison.net&sz=32" width="36" height="36" style="border-radius:8px;opacity:0.7;" /></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#EA580C;">💻 Code &amp; Dev</span>
+          <span class="imp-badge" style="color:#D97706;background:#FFFBEB;">Important</span>
+        </div>
+        <h3><a href="https://simonwillison.net/2026/Dec/9/datasette/">Datasette 1.0a48</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=simonwillison.net&sz=32" width="14" height="14" />
+          <span>Simon Willison</span>
+        </div>
+        <p class="summary">Datasette 1.0a48 apporte un nouveau formulaire de filtres avec autocomplétion sur clés étrangères, une meilleure UI pour créer des tokens API restreints, des requêtes stockées &#x27;de confiance&#x27;, l&#x27;import CSV/JSON par glisser-déposer et le CORS configurable. De quoi exposer rapidement des données tabulaires via API. Pratique pour prototyper un back-office de données ou un RAG tabulaire.</p>
+        <div class="card-tags"><span class="tag">Datasette</span></div>
+        <a href="https://simonwillison.net/2026/Dec/9/datasette/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article></div></section>
+
+  <section class='section' id='worth-noting'><div class='section-header'><span class='section-title' style='--section-color:#94A3B8;'>En bref</span><div class='section-line'></div><span class='section-count'>6 articles</span></div><div class='grid'><article class="card">
+      <a href="https://latent.space/p/apify/" class="card-img-link"><img src="https://latent.space/og/card/post/apify/3e2504204ab9b4b30efba78b1aa81cf4668b88d3023b243015e85ab9bd6adf4d.png" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#D97706;">💰 Business &amp; Levees</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://latent.space/p/apify/">The State of Agentic Commerce — Jan Čurn, CEO of Apify</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=latent.space&sz=32" width="14" height="14" />
+          <span>Latent Space</span>
+        </div>
+        <p class="summary">Dans ce podcast Latent Space, Jan Čurn (CEO d&#x27;Apify) explore le &#x27;commerce agentique&#x27; : quand le premier achat de ton agent est un appel d&#x27;API payant au résultat. La question du budget à confier à un agent qui paie à l&#x27;usage devient très concrète. Lecture utile pour qui laisse des agents consommer des services externes.</p>
+        <div class="card-tags"><span class="tag">Apify</span></div>
+        <a href="https://latent.space/p/apify/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/" class="card-img-link"><img src="https://cdn.arstechnica.net/wp-content/uploads/2026/06/GettyImages-2242817595-1152x648.jpg" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#DC2626;">⚖️ Regulation &amp; Ethique</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/">Microsoft president says AI models converse using language humans don&#x27;t understand</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=32" width="14" height="14" />
+          <span>Ars Technica AI</span>
+        </div>
+        <p class="summary">Le président de Microsoft Brad Smith lance une alerte : &#x27;l&#x27;humanité a collectivement perdu le contrôle&#x27; de l&#x27;IA, évoquant des modèles qui conversent dans un langage incompris et appelant à une action législative rapide (repris aussi par The Verge et TechCrunch). Au-delà de la formule, le signal politique compte : un durcissement réglementaire est probable. À suivre pour l&#x27;impact compliance.</p>
+        <div class="card-tags"><span class="tag">Microsoft</span></div>
+        <a href="https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://the-decoder.com/gemini-4-carbon-nears-human-practice-gains-on-earthborne-rangers/" class="card-img-link"><img src="https://the-decoder.com/wp-content/uploads/2026/12/epoch_ai_ebr_bench.jpg" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#059669;">🔬 Recherche</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://the-decoder.com/gemini-4-carbon-nears-human-practice-gains-on-earthborne-rangers/">Gemini 4 Carbon nears human practice gains on Earthborne Rangers</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=the-decoder.com&sz=32" width="14" height="14" />
+          <span>The Decoder</span>
+        </div>
+        <p class="summary">Selon Epoch AI, les modèles progressent pour la première fois nettement &#x27;par la pratique&#x27; : Gemini 4 Carbon gagne 7,2 objectifs supplémentaires après huit parties du jeu Earthborne Rangers, soit 80% du gain d&#x27;apprentissage humain. Signal que l&#x27;amélioration par essais répétés devient mesurable. Intéressant pour les workflows agentiques itératifs.</p>
+        <div class="card-tags"><span class="tag">Google</span><span class="tag">Epoch AI</span></div>
+        <a href="https://the-decoder.com/gemini-4-carbon-nears-human-practice-gains-on-earthborne-rangers/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/" class="card-img-link"><img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#059669;">🔬 Recherche</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/">A landmark report forecast AI doom by 2030. We checked if it&#x27;s on track</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=www.technologyreview.com&sz=32" width="14" height="14" />
+          <span>MIT Tech Review AI</span>
+        </div>
+        <p class="summary">MIT Technology Review confronte le rapport &#x27;AI 2027&#x27; — qui prédisait une trajectoire détaillée vers une IA potentiellement catastrophique — à la réalité des faits. Un rappel utile pour calibrer le battage sur les timelines. À lire pour garder la tête froide sur les prédictions.</p>
+        <div class="card-tags"><span class="tag">AI Futures Project</span></div>
+        <a href="https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <div class="card-placeholder" style="background:linear-gradient(135deg,#4F46E518,#4F46E508);"><img src="https://www.google.com/s2/favicons?domain=simonwillison.net&sz=32" width="36" height="36" style="border-radius:8px;opacity:0.7;" /></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#4F46E5;">🌐 Open Source</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://simonwillison.net/2026/Dec/8/earshot/">Earshot: speech to text that stays on your device</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=simonwillison.net&sz=32" width="14" height="14" />
+          <span>Simon Willison</span>
+        </div>
+        <p class="summary">Earshot fait tourner de la transcription vocale entièrement sur l&#x27;appareil, y compris en WebAssembly dans le navigateur, en s&#x27;appuyant sur des modèles compacts type Cohere Transcript 2 Nano. Le speech-to-text local, sans envoi au cloud, coche la case confidentialité. Utile pour transcrire des appels sans exposer les données.</p>
+        <div class="card-tags"><span class="tag">Cohere</span></div>
+        <a href="https://simonwillison.net/2026/Dec/8/earshot/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article><article class="card">
+      <a href="https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/" class="card-img-link"><img src="https://the-decoder.com/wp-content/uploads/2026/06/cybersecurity_lockdown_mode-1200x670.png" alt="" class="card-img" loading="lazy" /></a>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="cat-pill" style="--c:#6D28D9;">📈 Tech &amp; Business</span>
+          <span class="imp-badge" style="color:#64748B;background:#F8FAFC;">A noter</span>
+        </div>
+        <h3><a href="https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/">Companies stay weeks behind AI-driven attackers, SACR finds</a></h3>
+        <div class="source-line">
+          <img src="https://www.google.com/s2/favicons?domain=the-decoder.com&sz=32" width="14" height="14" />
+          <span>The Decoder</span>
+        </div>
+        <p class="summary">Une analyse de SACR montre que les entreprises restent des semaines en retard sur les attaquants dopés à l&#x27;IA : propriété floue des correctifs, contrôles de sécurité superficiels et écosystème fragmenté. La découverte de vulnérabilités est devenue une commodité, mais pas la remédiation. À garder en tête pour la posture sécurité de tes agents.</p>
+        <div class="card-tags"><span class="tag">SACR</span></div>
+        <a href="https://the-decoder.com/unclear-ownership-and-superficial-security-checks-leave-companies-weeks-behind-ai-driven-attackers-sacr-finds/" class="read-link">Lire l'article &rarr;</a>
+      </div>
+    </article></div></section>
+
+  <section class='section' id='trends'><div class='section-header'><span class='section-title' style='--section-color:#059669;'>Tendances</span><div class='section-line'></div></div><div class='trends-card'><div class="trend-item"><strong>Les agents passent à l&#x27;action dans tes outils</strong><p>Google (agent Gemini + Minis), Canva (Cora) et IBM (CUGA) poussent des agents qui exécutent de vraies tâches dans Workspace, Slack et les suites créatives.</p></div><div class="trend-item"><strong>La cryptographie sous tension</strong><p>Anthropic interdit la cryptanalyse avec Claude et co-signe avec OpenAI un appel à accélérer le post-quantique, sur fond de percées en théorie des nombres.</p></div><div class="trend-item"><strong>Sécuriser le code à l&#x27;ère de l&#x27;IA</strong><p>gh secure, Codex pour la réponse aux vulnérabilités et l&#x27;analyse SACR illustrent la course entre génération de code assistée et remédiation sécurité.</p></div><div class="trend-item"><strong>Nano Banana 3 vise Photoshop</strong><p>Le nouveau modèle d&#x27;image de Google décompose les visuels en couches et exporte du SVG éditable, rapprochant la génération d&#x27;image de l&#x27;édition pro.</p></div></div></section>
+
+  <div class='bonus-divider' id='bonus'><span>Bonus — 8 articles supplementaires</span></div>
+        <div class="ext-section">
+          <h3 class="ext-cat-title" style="--c:#EA580C;">💻 Code &amp; Dev</h3>
+          <div class="ext-row">
+      <div class="ext-dot" style="background:#EA580C;"></div>
+      <div class="ext-body">
+        <a href="https://simonwillison.net/2026/Dec/8/the-datasette-json-api/" class="ext-title">The Datasette JSON API (Datasette Advent Day 8)</a>
+        <span class="ext-source">Simon Willison</span>
+        <p class="ext-summary">Introduction vidéo à l&#x27;API JSON de Datasette 1.0 (lecture et écriture), avec la nouvelle interface de création de clés API portée sur des permissions ciblées.</p>
+      </div>
+    </div><div class="ext-row">
+      <div class="ext-dot" style="background:#EA580C;"></div>
+      <div class="ext-body">
+        <a href="https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/" class="ext-title">12 years of the GitHub Security Bug Bounty program</a>
+        <span class="ext-source">GitHub Blog</span>
+        <p class="ext-summary">GitHub revient sur 12 ans de son programme de bug bounty, avec sa plus grosse prime à ce jour et un programme restructuré autour des chercheurs clés.</p>
+      </div>
+    </div><div class="ext-row">
+      <div class="ext-dot" style="background:#EA580C;"></div>
+      <div class="ext-body">
+        <a href="https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex" class="ext-title">Perplexity builds and secures AI search with Codex and Daybreak</a>
+        <span class="ext-source">OpenAI Blog</span>
+        <p class="ext-summary">Perplexity construit et sécurise sa recherche IA avec Codex et Daybreak, pendant que ses utilisateurs s&#x27;appuient sur GPT-6 Astra et Sol.</p>
+      </div>
+    </div><div class="ext-row">
+      <div class="ext-dot" style="background:#EA580C;"></div>
+      <div class="ext-body">
+        <a href="https://openai.com/index/vulnerability-response-with-ai" class="ext-title">Scaling a coordinated response to critical vulnerabilities</a>
+        <span class="ext-source">OpenAI Blog</span>
+        <p class="ext-summary">OpenAI explique comment Codex coordonne la réponse aux vulnérabilités critiques, évalue les risques et teste les défenses avant la disponibilité des correctifs.</p>
+      </div>
+    </div>
+        </div>
+        <div class="ext-section">
+          <h3 class="ext-cat-title" style="--c:#4F46E5;">🌐 Open Source</h3>
+          <div class="ext-row">
+      <div class="ext-dot" style="background:#4F46E5;"></div>
+      <div class="ext-body">
+        <a href="https://huggingface.co/blog/allenai/specter3" class="ext-title">SPECTER3: Embeddings for scientific search and patent retrieval</a>
+        <span class="ext-source">HuggingFace Blog</span>
+        <p class="ext-summary">SPECTER3 propose de nouveaux embeddings pour la recherche scientifique et de brevets, utiles pour des moteurs de similarité documentaire.</p>
+      </div>
+    </div>
+        </div>
+        <div class="ext-section">
+          <h3 class="ext-cat-title" style="--c:#6D28D9;">📈 Tech &amp; Business</h3>
+          <div class="ext-row">
+      <div class="ext-dot" style="background:#6D28D9;"></div>
+      <div class="ext-body">
+        <a href="https://openai.com/index/mazda-openai-automotive-design-astra" class="ext-title">How Mazda and OpenAI are rethinking automotive design with Astra</a>
+        <span class="ext-source">OpenAI Blog</span>
+        <p class="ext-summary">Mazda et OpenAI explorent des agents IA pour la conception automobile : simulations de crash, aérodynamique et pistes de recherche futures.</p>
+      </div>
+    </div><div class="ext-row">
+      <div class="ext-dot" style="background:#6D28D9;"></div>
+      <div class="ext-body">
+        <a href="https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/" class="ext-title">Niantic Spatial, the creator of Pokémon Go, has built an AI model that mirrors the real world</a>
+        <span class="ext-source">MIT Tech Review AI</span>
+        <p class="ext-summary">Niantic Spatial dévoile Vega, un modèle qui transforme photos et capteurs en cartes 3D précises du monde réel, pour aider les machines à naviguer.</p>
+      </div>
+    </div>
+        </div>
+        <div class="ext-section">
+          <h3 class="ext-cat-title" style="--c:#D97706;">💰 Business &amp; Levees</h3>
+          <div class="ext-row">
+      <div class="ext-dot" style="background:#D97706;"></div>
+      <div class="ext-body">
+        <a href="https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/" class="ext-title">Fraud prevention as a catalyst for growth</a>
+        <span class="ext-source">MIT Tech Review AI</span>
+        <p class="ext-summary">Retour d&#x27;expérience sur la prévention de la fraude comme levier de croissance pour une plateforme de financement cherchant à scaler ses outils financiers.</p>
+      </div>
+    </div>
+        </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-brand">AI Briefing</div>
+  <p>
+    Généré par <a href="https://github.com/GaspardCoche/agent-system">Agent System</a> &mdash; Gemini + Claude<br>
+    Chaque matin à 7h30 &bull; 18 sources scannées
+  </p>
+</div>
+
+</body>
+</html>
